@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>รายชื่อพี่เลี้ยง BTD.3/14</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--muted:#5b6478;--bg:#f6f7f9;--line:#d5dae3;--grid:#e3e7ee;--head:#eef1f6;--navy:#14213d;--ok:#1e9e5a;--okbg:#e3f6ea;--warn:#8a6100;--warnbg:#fff4d6;--err:#b4232a;--focus:#2d5bd7}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans Thai",Tahoma,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+header{background:var(--navy);color:#fff;padding-block:26px 22px}
+h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.15}
+.sub{margin:6px 0 0;color:#c9d3e8}
+.stats{display:flex;flex-wrap:wrap;gap:10px 30px;margin-top:16px}
+.stat b{display:block;font-size:28px;line-height:1.1}
+.stat span{color:#c9d3e8;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:16px}
+.bar input{font:inherit;font-size:16px;padding:9px 12px;border:1.5px solid #9aa4b8;border-radius:8px;flex:1 1 260px;max-width:380px;background:#fff;color:var(--ink)}
+.bar .hint{color:var(--muted);font-size:14px;flex:1 1 300px}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead th{position:sticky;top:0;z-index:2;background:var(--head);color:var(--ink);font-weight:600;font-size:14px;text-align:left;padding:10px 10px;border-bottom:1px solid var(--line);border-right:1px solid var(--grid)}
+tbody td{border-bottom:1px solid var(--grid);border-right:1px solid var(--grid);padding:0;vertical-align:middle}
+th:last-child,td:last-child{border-right:0}
+td.no{background:var(--head);color:var(--muted);text-align:center;font-size:14px;width:56px}
+th.no{width:56px;text-align:center}
+td.st{padding:8px 10px;font-weight:500}
+td.cell input{width:100%;border:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);padding:10px 10px;min-height:44px;outline:none}
+td.cell input::placeholder{color:#a3abbb}
+td.cell:focus-within{box-shadow:inset 0 0 0 2px var(--focus);background:#f4f7ff}
+td.state{font-size:13px;padding:6px 10px;white-space:nowrap}
+.s-ok{color:var(--ok);font-weight:600}
+.s-empty{color:var(--warn)}
+.s-save{color:var(--focus)}
+.s-err{color:var(--err);font-weight:600}
+tr.filled td.no{background:var(--okbg);color:var(--ok);font-weight:600}
+.loading{padding:50px 0;text-align:center;color:var(--muted)}
+footer{color:var(--muted);font-size:13px;padding-block:22px 40px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;max-width:calc(100% - 32px);font-size:15px;z-index:20}
+.toast.err{background:var(--err)}
+@media(max-width:700px){
+ thead{display:none}
+ table,tbody,tr,td{display:block;width:100%}
+ tr{display:grid!important;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+ td{border-right:0!important;border-bottom:0!important}
+ td.no{grid-row:span 3;width:auto;display:flex!important;align-items:center;justify-content:center}
+ td.st{grid-column:2 / 4;padding:10px 10px 2px}
+ td.cell{grid-column:auto}
+ td.cell input{border:1px solid var(--line);border-radius:8px;background:#fff;margin:4px 0;min-height:42px}
+ td.cell:first-of-type{padding-right:4px}
+ td.cell:focus-within{box-shadow:none;background:transparent}
+ td.cell input:focus{border-color:var(--focus);box-shadow:0 0 0 2px #d6e0ff}
+ td.state{grid-column:2 / 4;padding:0 10px 10px}
+ td.cell{padding:0 6px 0 10px}
+}
+</style></head>
+<body>
+<header><div class="wrap">
+  <h1>รายชื่อพี่เลี้ยงฝึกงาน</h1>
+  <p class="sub">ห้อง BTD.3/14 · อ.ไททัศน์ ประสบกิตติคุณ</p>
+  <div class="stats">
+    <div class="stat"><b id="sDone">–</b><span>กรอกชื่อพี่เลี้ยงแล้ว</span></div>
+    <div class="stat"><b id="sLeft">–</b><span>ยังไม่กรอก</span></div>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="bar">
+    <input id="q" type="search" placeholder="ค้นหาชื่อนักศึกษา หรือเลขที่" aria-label="ค้นหา">
+    <span class="hint">พิมพ์ชื่อจริงและนามสกุลของพี่เลี้ยงในแถวของตัวเอง ระบบบันทึกให้เองเมื่อกดออกจากช่องหรือกด Enter</span>
+  </div>
+  <div class="sheet">
+    <table>
+      <thead><tr><th class="no">เลขที่</th><th>นักศึกษา</th><th>ชื่อพี่เลี้ยง</th><th>นามสกุลพี่เลี้ยง</th><th style="width:130px">สถานะ</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="5"><div class="loading">กำลังโหลดรายชื่อ…</div></td></tr></tbody>
+    </table>
+  </div>
+</main>
+<footer class="wrap">ข้อมูลบันทึกลง Google Sheet ของอาจารย์ แท็บ "พี่เลี้ยง" · อัปเดตอัตโนมัติทุก 30 วินาที · <span id="upd"></span></footer>
+<script>
+{
+const EXEC='https://script.google.com/macros/s/AKfycbwCDtbBgladWWs7UBNltWH80vScS8VViKHxnfVyTPW6ry3zXmg4MWzj3cH2BLJuTwED/exec';
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let rows=[],saving=0,dirty=new Set();
+async function api(q){
+  if(window.MOCK)return window.MOCK(q);
+  q.t=Date.now();
+  const r=await fetch(EXEC+'?'+new URLSearchParams(q),{credentials:'omit',redirect:'follow',cache:'no-store'});
+  const j=await r.json();if(j&&j.error)throw new Error(j.error);return j;
+}
+function toast(m,err){const t=el('div','toast'+(err?' err':''),m);document.body.appendChild(t);setTimeout(()=>t.remove(),err?6000:2500)}
+const clean=s=>String(s||'').trim();
+function setState(td,kind,text){td.className='state s-'+kind;td.textContent=text}
+function stats(){
+  const done=rows.filter(r=>clean(r.first)&&clean(r.last)).length;
+  $('sDone').textContent=done+' / '+rows.length;$('sLeft').textContent=rows.length-done;
+}
+function render(){
+  const tb=$('rows');tb.textContent='';
+  rows.forEach(r=>{
+    const tr=el('tr');tr.dataset.row=r.row;tr.dataset.key=(r.no+' '+r.student).toLowerCase();
+    const full=clean(r.first)&&clean(r.last);if(full)tr.classList.add('filled');
+    tr.appendChild(el('td','no',r.no));
+    tr.appendChild(el('td','st',String(r.student).replace(/^\d+\.\s*/,'')));
+    const mk=(field,ph)=>{const td=el('td','cell');const i=el('input');i.value=r[field]||'';i.placeholder=ph;i.maxLength=60;i.autocomplete='off';i.id='m'+r.row+field;
+      i.setAttribute('aria-label',ph+' ของ '+r.student);i.dataset.field=field;
+      i.addEventListener('input',()=>{dirty.add(r.row);setState(st,'save','ยังไม่บันทึก')});
+      i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();i.blur()}});
+      i.addEventListener('blur',()=>save(r,tr,st));td.appendChild(i);return td};
+    const st=el('td');
+    tr.appendChild(mk('first','ชื่อพี่เลี้ยง'));tr.appendChild(mk('last','นามสกุลพี่เลี้ยง'));
+    full?setState(st,'ok','✓ กรอกแล้ว'):setState(st,'empty',clean(r.first)||clean(r.last)?'ยังไม่ครบ':'ยังไม่กรอก');
+    tr.appendChild(st);tb.appendChild(tr)});
+  filter();stats();
+}
+async function save(r,tr,st){
+  const f=tr.querySelector('[data-field=first]').value,l=tr.querySelector('[data-field=last]').value;
+  if(clean(f)===clean(r.first)&&clean(l)===clean(r.last)){dirty.delete(r.row);return}
+  saving++;setState(st,'save','กำลังบันทึก…');
+  try{
+    const res=await api({action:'saveMentor',row:r.row,first:f,last:l});
+    const nr=(res.rows||[]).find(x=>x.row===r.row);
+    r.first=nr?nr.first:clean(f);r.last=nr?nr.last:clean(l);dirty.delete(r.row);
+    const full=clean(r.first)&&clean(r.last);tr.classList.toggle('filled',!!full);
+    setState(st,full?'ok':'empty',full?'✓ บันทึกแล้ว':'บันทึกแล้ว (ยังไม่ครบ)');stats();
+  }catch(e){setState(st,'err','บันทึกไม่สำเร็จ');toast((e&&e.message)||'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง',true)}
+  saving--;
+}
+function filter(){const q=$('q').value.trim().toLowerCase();document.querySelectorAll('#rows tr[data-row]').forEach(tr=>{tr.hidden=!!q&&!tr.dataset.key.includes(q)})}
+$('q').addEventListener('input',filter);
+async function load(initial){
+  try{
+    const res=await api({action:'mentors'});
+    if(initial||(!saving&&!dirty.size&&!document.activeElement.closest('td.cell'))){rows=res.rows||[];render()}
+    $('upd').textContent='อัปเดตล่าสุด '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
+  }catch(e){if(initial)$('rows').innerHTML='<tr><td colspan="5"><div class="loading">โหลดข้อมูลไม่สำเร็จ ลองรีเฟรชหน้าเว็บ</div></td></tr>'}
+}
+load(true);setInterval(()=>load(false),30000);
+window.addEventListener('beforeunload',e=>{if(dirty.size||saving){e.preventDefault();e.returnValue=''}});
+}
+</script>
+</body></html>
