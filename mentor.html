@@ -2,6 +2,7 @@
 <html lang="th"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>รายชื่อพี่เลี้ยง BTD.3/14</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -18,6 +19,8 @@ h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.15}
 .stat span{color:#c9d3e8;font-size:14px}
 .bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding-block:16px}
 .bar input{font:inherit;font-size:16px;padding:9px 12px;border:1.5px solid #9aa4b8;border-radius:8px;flex:1 1 260px;max-width:380px;background:#fff;color:var(--ink)}
+.xl{font:inherit;font-size:15px;font-weight:600;padding:9px 16px;min-height:44px;border-radius:8px;border:1.5px solid #1e7a45;background:#1e9e5a;color:#fff;cursor:pointer}
+.xl:hover{background:#198a4e}
 .bar .hint{color:var(--muted);font-size:14px;flex:1 1 300px}
 .sheet{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
 table{width:100%;border-collapse:collapse;table-layout:fixed}
@@ -71,6 +74,7 @@ footer{color:var(--muted);font-size:13px;padding-block:22px 40px}
 </div></header>
 <main class="wrap">
   <div class="bar">
+    <button id="xl" class="xl" type="button">ดาวน์โหลด Excel</button>
     <input id="q" type="search" placeholder="ค้นหาชื่อนักศึกษา หรือเลขที่" aria-label="ค้นหา">
     <span class="hint">พิมพ์ชื่อ นามสกุล และตำแหน่งของพี่เลี้ยงในแถวของตัวเอง ระบบบันทึกให้เองทันทีที่หยุดพิมพ์</span>
   </div>
@@ -158,6 +162,21 @@ function merge(list){
 }
 function filter(){const q=$('q').value.trim().toLowerCase();document.querySelectorAll('#rows tr[data-row]').forEach(tr=>{tr.hidden=!!q&&!tr.dataset.key.includes(q)})}
 $('q').addEventListener('input',filter);
+$('xl').addEventListener('click',()=>{
+  const head=['เลขที่','ชื่อ-สกุลนักศึกษา','ชื่อพี่เลี้ยง','นามสกุลพี่เลี้ยง','ตำแหน่งพี่เลี้ยง'];
+  const data=rows.map(r=>{const v=view[r.row];return [Number(r.no)||r.no,String(r.student).replace(/^\d+\.\s*/,''),clean(v?v.fi.value:r.first),clean(v?v.la.value:r.last),clean(v?v.po.value:r.pos)]});
+  const d=new Date(),stamp=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  try{
+    if(!window.XLSX)throw 0;
+    const ws=XLSX.utils.aoa_to_sheet([head,...data]);ws['!cols']=[{wch:7},{wch:28},{wch:18},{wch:18},{wch:24}];
+    const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,'พี่เลี้ยง');
+    XLSX.writeFile(wb,'รายชื่อพี่เลี้ยง_BTD3-14_'+stamp+'.xlsx');
+  }catch(e){
+    const esc=x=>'"'+String(x).replace(/"/g,'""')+'"';
+    const csv='\ufeff'+[head,...data].map(r=>r.map(esc).join(',')).join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='รายชื่อพี่เลี้ยง_BTD3-14_'+stamp+'.csv';document.body.appendChild(a);a.click();a.remove();
+  }
+});
 async function load(initial){
   try{
     const res=await api({action:'mentors'});
