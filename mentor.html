@@ -36,6 +36,7 @@ td.state{font-size:13px;padding:6px 10px;white-space:nowrap}
 .s-save{color:var(--focus)}
 .s-err{color:var(--err);font-weight:600}
 tr.filled td.no{background:var(--okbg);color:var(--ok);font-weight:600}
+.offline{margin:0 0 12px;padding:10px 14px;border-radius:8px;background:var(--warnbg);color:var(--warn);font-weight:600}
 .loading{padding:50px 0;text-align:center;color:var(--muted)}
 footer{color:var(--muted);font-size:13px;padding-block:22px 40px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:10px;max-width:calc(100% - 32px);font-size:15px;z-index:20}
@@ -70,6 +71,7 @@ footer{color:var(--muted);font-size:13px;padding-block:22px 40px}
     <input id="q" type="search" placeholder="ค้นหาชื่อนักศึกษา หรือเลขที่" aria-label="ค้นหา">
     <span class="hint">พิมพ์ชื่อจริงและนามสกุลของพี่เลี้ยงในแถวของตัวเอง ระบบบันทึกให้เองเมื่อกดออกจากช่องหรือกด Enter</span>
   </div>
+  <p id="offline" class="offline" hidden>ตอนนี้ระบบบันทึกยังไม่พร้อม กรอกได้แต่ยังบันทึกลงชีตไม่ได้ ลองใหม่ภายหลัง</p>
   <div class="sheet">
     <table>
       <thead><tr><th class="no">เลขที่</th><th>นักศึกษา</th><th>ชื่อพี่เลี้ยง</th><th>นามสกุลพี่เลี้ยง</th><th style="width:130px">สถานะ</th></tr></thead>
@@ -83,7 +85,8 @@ footer{color:var(--muted);font-size:13px;padding-block:22px 40px}
 const EXEC='https://script.google.com/macros/s/AKfycbwCDtbBgladWWs7UBNltWH80vScS8VViKHxnfVyTPW6ry3zXmg4MWzj3cH2BLJuTwED/exec';
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
-let rows=[],saving=0,dirty=new Set();
+const NAMES=["สริตา ภูธรรมมา", "ณัฐภัทร เชียดรัมย์", "ธนกฤต แถวนาม", "ญาณวรุตม์ จำปาศิริ", "ไอยดา กำเกวียน", "ณัฐธิดา สมานพันธ์", "อุดมชัย ฟุ้งไพศาลพงศ์", "ธนากร ปฐมลักษณ์", "กัญญาวีร์ มะหมัด", "ศมนวรรณ แจ่มจันทร์", "รินลดา ในทอง", "พัฒน์พงศ์ ยองใย", "ธีระชัย พรแสน", "ณัชพล สุภิษะ", "นารีรัตน์ ขวัญเพ็ง", "ศุภกิจ สัมฤทธิ์", "ชญตว์ พิลาแดง", "ชนาภา คำพันชนะ", "พัชรินทร์ วงศ์ดวงผา", "เขมินทร์ หลำนิล", "อริศรา ณะวงค์รัมย์", "จิรัฐ บางทราย", "นิติรศ บัวหลวง", "วัชรวิชย์ เสนาะ", "ณัฐพล เทพอนันต์", "ธัญญรัศม์ พันสนิท", "เหมจุฑา ชาญสกุลเดช", "ปณัติตา สีสังข์", "ศิริวิพร ขุนแก้ว", "ศิริวิมล ขุนแก้ว", "สิปปกร สามศรี", "พรนัชชา ฝังรัก", "พีรพัฒน์ ติดมา", "สุทธิดา ลีเลาะ", "ศศิวิมล พิรักษา", "สิรามล อ่อนคำ", "ณฐกร ไพรวัลย์", "นาราทิพย์ ศรีใส", "ธิดารัตน์ ทรายขาว", "สรวิชญ์ อัมรานนท์", "ณัฐภัสสร ก้านบัว"];
+let rows=NAMES.map((n,i)=>({row:i+2,no:String(i+1),student:n,first:'',last:''})),saving=0,dirty=new Set();
 async function api(q){
   if(window.MOCK)return window.MOCK(q);
   q.t=Date.now();
@@ -125,7 +128,7 @@ async function save(r,tr,st){
     r.first=nr?nr.first:clean(f);r.last=nr?nr.last:clean(l);dirty.delete(r.row);
     const full=clean(r.first)&&clean(r.last);tr.classList.toggle('filled',!!full);
     setState(st,full?'ok':'empty',full?'✓ บันทึกแล้ว':'บันทึกแล้ว (ยังไม่ครบ)');stats();
-  }catch(e){setState(st,'err','บันทึกไม่สำเร็จ');toast((e&&e.message)||'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง',true)}
+  }catch(e){setState(st,'err','บันทึกไม่สำเร็จ');toast('บันทึกไม่สำเร็จ ระบบบันทึกอาจยังไม่พร้อม ลองใหม่ภายหลัง',true)}
   saving--;
 }
 function filter(){const q=$('q').value.trim().toLowerCase();document.querySelectorAll('#rows tr[data-row]').forEach(tr=>{tr.hidden=!!q&&!tr.dataset.key.includes(q)})}
@@ -135,9 +138,10 @@ async function load(initial){
     const res=await api({action:'mentors'});
     if(initial||(!saving&&!dirty.size&&!document.activeElement.closest('td.cell'))){rows=res.rows||[];render()}
     $('upd').textContent='อัปเดตล่าสุด '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});
-  }catch(e){if(initial)$('rows').innerHTML='<tr><td colspan="5"><div class="loading">โหลดข้อมูลไม่สำเร็จ ลองรีเฟรชหน้าเว็บ</div></td></tr>'}
+    $('offline').hidden=true;
+  }catch(e){if(initial)$('offline').hidden=false}
 }
-load(true);setInterval(()=>load(false),30000);
+render();load(true);setInterval(()=>load(false),30000);
 window.addEventListener('beforeunload',e=>{if(dirty.size||saving){e.preventDefault();e.returnValue=''}});
 }
 </script>
