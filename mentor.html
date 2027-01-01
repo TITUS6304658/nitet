@@ -48,7 +48,7 @@ footer{color:var(--muted);font-size:13px;padding-block:22px 40px}
  table,tbody,tr,td{display:block;width:100%}
  tr{display:grid!important;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
  td{border-right:0!important;border-bottom:0!important}
- td.no{grid-row:span 3;width:auto;display:flex!important;align-items:center;justify-content:center}
+ td.no{grid-row:span 4;width:auto;display:flex!important;align-items:center;justify-content:center}
  td.st{grid-column:2 / 4;padding:10px 10px 2px}
  td.cell{grid-column:auto}
  td.cell input{border:1px solid var(--line);border-radius:8px;background:#fff;margin:4px 0;min-height:42px}
@@ -57,6 +57,7 @@ footer{color:var(--muted);font-size:13px;padding-block:22px 40px}
  td.cell input:focus{border-color:var(--focus);box-shadow:0 0 0 2px #d6e0ff}
  td.state{grid-column:2 / 4;padding:0 10px 10px}
  td.cell{padding:0 6px 0 10px}
+ td.cell.pos{grid-column:2 / 4}
 }
 </style></head>
 <body>
@@ -64,21 +65,21 @@ footer{color:var(--muted);font-size:13px;padding-block:22px 40px}
   <h1>รายชื่อพี่เลี้ยงฝึกงาน</h1>
   <p class="sub">ห้อง BTD.3/14 · อ.ไททัศน์ ประสบกิตติคุณ</p>
   <div class="stats">
-    <div class="stat"><b id="sDone">–</b><span>กรอกชื่อพี่เลี้ยงแล้ว</span></div>
+    <div class="stat"><b id="sDone">–</b><span>กรอกครบแล้ว</span></div>
     <div class="stat"><b id="sLeft">–</b><span>ยังไม่กรอก</span></div>
   </div>
 </div></header>
 <main class="wrap">
   <div class="bar">
     <input id="q" type="search" placeholder="ค้นหาชื่อนักศึกษา หรือเลขที่" aria-label="ค้นหา">
-    <span class="hint">พิมพ์ชื่อจริงและนามสกุลของพี่เลี้ยงในแถวของตัวเอง ระบบบันทึกให้เองทันทีที่หยุดพิมพ์</span>
+    <span class="hint">พิมพ์ชื่อ นามสกุล และตำแหน่งของพี่เลี้ยงในแถวของตัวเอง ระบบบันทึกให้เองทันทีที่หยุดพิมพ์</span>
   </div>
   <p id="loadbar" class="loadbar">กำลังโหลดชื่อพี่เลี้ยงที่บันทึกไว้… รอสักครู่ก่อนกรอก</p>
   <p id="offline" class="offline" hidden>โหลดข้อมูลไม่สำเร็จ กำลังลองใหม่อัตโนมัติ… ถ้านานเกินไปให้รีเฟรชหน้าเว็บ</p>
   <div class="sheet">
     <table>
-      <thead><tr><th class="no">เลขที่</th><th>นักศึกษา</th><th>ชื่อพี่เลี้ยง</th><th>นามสกุลพี่เลี้ยง</th><th style="width:130px">สถานะ</th></tr></thead>
-      <tbody id="rows"><tr><td colspan="5"><div class="loading">กำลังโหลดรายชื่อ…</div></td></tr></tbody>
+      <thead><tr><th class="no">เลขที่</th><th>นักศึกษา</th><th>ชื่อพี่เลี้ยง</th><th>นามสกุลพี่เลี้ยง</th><th>ตำแหน่งพี่เลี้ยง</th><th style="width:130px">สถานะ</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="6"><div class="loading">กำลังโหลดรายชื่อ…</div></td></tr></tbody>
     </table>
   </div>
 </main>
@@ -89,7 +90,7 @@ const EXEC='https://script.google.com/macros/s/AKfycbwCDtbBgladWWs7UBNltWH80vScS
 const $=id=>document.getElementById(id);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const NAMES=["สริตา ภูธรรมมา", "ณัฐภัทร เชียดรัมย์", "ธนกฤต แถวนาม", "ญาณวรุตม์ จำปาศิริ", "ไอยดา กำเกวียน", "ณัฐธิดา สมานพันธ์", "อุดมชัย ฟุ้งไพศาลพงศ์", "ธนากร ปฐมลักษณ์", "กัญญาวีร์ มะหมัด", "ศมนวรรณ แจ่มจันทร์", "รินลดา ในทอง", "พัฒน์พงศ์ ยองใย", "ธีระชัย พรแสน", "ณัชพล สุภิษะ", "นารีรัตน์ ขวัญเพ็ง", "ศุภกิจ สัมฤทธิ์", "ชญตว์ พิลาแดง", "ชนาภา คำพันชนะ", "พัชรินทร์ วงศ์ดวงผา", "เขมินทร์ หลำนิล", "อริศรา ณะวงค์รัมย์", "จิรัฐ บางทราย", "นิติรศ บัวหลวง", "วัชรวิชย์ เสนาะ", "ณัฐพล เทพอนันต์", "ธัญญรัศม์ พันสนิท", "เหมจุฑา ชาญสกุลเดช", "ปณัติตา สีสังข์", "ศิริวิพร ขุนแก้ว", "ศิริวิมล ขุนแก้ว", "สิปปกร สามศรี", "พรนัชชา ฝังรัก", "พีรพัฒน์ ติดมา", "สุทธิดา ลีเลาะ", "ศศิวิมล พิรักษา", "สิรามล อ่อนคำ", "ณฐกร ไพรวัลย์", "นาราทิพย์ ศรีใส", "ธิดารัตน์ ทรายขาว", "สรวิชญ์ อัมรานนท์", "ณัฐภัสสร ก้านบัว"];
-let loaded=false,rows=NAMES.map((n,i)=>({row:i+2,no:String(i+1),student:n,first:'',last:''})),saving=0,dirty=new Set();
+let loaded=false,rows=NAMES.map((n,i)=>({row:i+2,no:String(i+1),student:n,first:'',last:'',pos:''})),saving=0,dirty=new Set();
 async function api(q){
   if(window.MOCK)return window.MOCK(q);
   q.t=Date.now();
@@ -101,15 +102,15 @@ const clean=s=>String(s||'').trim();
 function setState(td,kind,text){td.className='state s-'+kind;td.textContent=text}
 const view={};   // row -> {tr,fi,la,st,timer,saving}
 function liveState(v){
-  const f=clean(v.fi.value),l=clean(v.la.value),r=v.r;
-  const full=f&&l,changed=f!==clean(r.first)||l!==clean(r.last);
+  const f=clean(v.fi.value),l=clean(v.la.value),o=clean(v.po.value),r=v.r;
+  const full=f&&l&&o,changed=f!==clean(r.first)||l!==clean(r.last)||o!==clean(r.pos);
   v.tr.classList.toggle('filled',!!full);
   if(v.saving)return setState(v.st,'save','กำลังบันทึก…');
-  if(changed)return setState(v.st,full?'ok':'save',full?'✓ พิมพ์ชื่อแล้ว':(f||l)?'พิมพ์แล้วบางส่วน':'ลบชื่อแล้ว');
-  setState(v.st,full?'ok':'empty',full?'✓ บันทึกแล้ว':(f||l)?'ยังไม่ครบ':'ยังไม่กรอก');
+  if(changed)return setState(v.st,full?'ok':'save',full?'✓ พิมพ์ครบแล้ว':(f||l||o)?'พิมพ์แล้วบางส่วน':'ลบข้อมูลแล้ว');
+  setState(v.st,full?'ok':'empty',full?'✓ บันทึกแล้ว':(f||l||o)?'ยังไม่ครบ':'ยังไม่กรอก');
 }
 function stats(){
-  let done=0;rows.forEach(r=>{const v=view[r.row];const f=v?v.fi.value:r.first,l=v?v.la.value:r.last;if(clean(f)&&clean(l))done++});
+  let done=0;rows.forEach(r=>{const v=view[r.row];const f=v?v.fi.value:r.first,l=v?v.la.value:r.last,o=v?v.po.value:r.pos;if(clean(f)&&clean(l)&&clean(o))done++});
   $('sDone').textContent=done+' / '+rows.length;$('sLeft').textContent=rows.length-done;
 }
 function render(){
@@ -119,28 +120,28 @@ function render(){
     tr.appendChild(el('td','no',r.no));
     tr.appendChild(el('td','st',String(r.student).replace(/^\d+\.\s*/,'')));
     const v={tr,r,timer:0,saving:false};
-    const mk=(field,ph)=>{const td=el('td','cell');const i=el('input');i.value=r[field]||'';i.disabled=!loaded;i.placeholder=ph;i.maxLength=60;i.autocomplete='off';i.id='m'+r.row+field;
+    const mk=(field,ph)=>{const td=el('td','cell'+(field==='pos'?' pos':''));const i=el('input');i.value=r[field]||'';i.disabled=!loaded;i.placeholder=ph;i.maxLength=80;i.autocomplete='off';i.id='m'+r.row+field;
       i.setAttribute('aria-label',ph+' ของ '+r.student);i.dataset.field=field;
       i.addEventListener('input',()=>{dirty.add(r.row);liveState(v);stats();clearTimeout(v.timer);v.timer=setTimeout(()=>save(v),900)});
       i.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();i.blur()}});
       i.addEventListener('blur',()=>{clearTimeout(v.timer);save(v)});td.appendChild(i);return {td,i}};
-    const a=mk('first','ชื่อพี่เลี้ยง'),b=mk('last','นามสกุลพี่เลี้ยง');
-    v.fi=a.i;v.la=b.i;v.st=el('td');
-    tr.appendChild(a.td);tr.appendChild(b.td);tr.appendChild(v.st);
+    const a=mk('first','ชื่อพี่เลี้ยง'),b=mk('last','นามสกุลพี่เลี้ยง'),c=mk('pos','ตำแหน่งพี่เลี้ยง');
+    v.fi=a.i;v.la=b.i;v.po=c.i;v.st=el('td');
+    tr.appendChild(a.td);tr.appendChild(b.td);tr.appendChild(c.td);tr.appendChild(v.st);
     view[r.row]=v;liveState(v);tb.appendChild(tr)});
   filter();stats();
 }
 async function save(v){
-  const r=v.r,f=v.fi.value,l=v.la.value;
+  const r=v.r,f=v.fi.value,l=v.la.value,o=v.po.value;
   if(v.saving){v.again=true;return}
-  if(clean(f)===clean(r.first)&&clean(l)===clean(r.last)){dirty.delete(r.row);liveState(v);return}
+  if(clean(f)===clean(r.first)&&clean(l)===clean(r.last)&&clean(o)===clean(r.pos)){dirty.delete(r.row);liveState(v);return}
   v.saving=true;saving++;liveState(v);
   try{
-    const res=await api({action:'saveMentor',row:r.row,first:f,last:l});
+    const res=await api({action:'saveMentor',row:r.row,first:f,last:l,pos:o});
     const nr=(res.rows||[]).find(x=>x.row===r.row);
-    r.first=nr?nr.first:clean(f);r.last=nr?nr.last:clean(l);
+    r.first=nr?nr.first:clean(f);r.last=nr?nr.last:clean(l);r.pos=nr?nr.pos:clean(o);
     v.saving=false;saving--;
-    if(clean(v.fi.value)===clean(r.first)&&clean(v.la.value)===clean(r.last))dirty.delete(r.row);
+    if(clean(v.fi.value)===clean(r.first)&&clean(v.la.value)===clean(r.last)&&clean(v.po.value)===clean(r.pos))dirty.delete(r.row);
     liveState(v);stats();
     if(v.again){v.again=false;save(v)}
   }catch(e){v.saving=false;saving--;setState(v.st,'err','บันทึกไม่สำเร็จ');toast('บันทึกไม่สำเร็จ ลองพิมพ์ใหม่อีกครั้ง',true)}
@@ -148,10 +149,10 @@ async function save(v){
 function merge(list){
   // อัปเดตเฉพาะแถวที่ไม่มีใครกำลังพิมพ์ในเครื่องนี้ เพื่อให้เห็นที่คนอื่นกรอกแบบเกือบเรียลไทม์
   list.forEach(nr=>{const v=view[nr.row];if(!v)return;
-    const busy=v.saving||dirty.has(nr.row)||document.activeElement===v.fi||document.activeElement===v.la;
+    const busy=v.saving||dirty.has(nr.row)||[v.fi,v.la,v.po].includes(document.activeElement);
     if(busy)return;
-    v.r.first=nr.first;v.r.last=nr.last;
-    if(v.fi.value!==nr.first)v.fi.value=nr.first||'';if(v.la.value!==nr.last)v.la.value=nr.last||'';
+    v.r.first=nr.first;v.r.last=nr.last;v.r.pos=nr.pos;
+    if(v.fi.value!==nr.first)v.fi.value=nr.first||'';if(v.la.value!==nr.last)v.la.value=nr.last||'';if(v.po.value!==(nr.pos||''))v.po.value=nr.pos||'';
     liveState(v)});
   stats();
 }
